@@ -1,0 +1,252 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+}
+
+.header {
+    background: #1e293b;
+    color: white;
+    padding: 1rem 2rem;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0.2rem 0;
+    font-size: 1.8rem;
+}
+
+.header p {
+    margin: 0.3rem 0 0;
+    opacity: 0.8;
+    font-size: 1rem;
+}
+
+/* ✅ Unified container: card-style + full-height map */
+.container {
+    display: flex;
+    height: calc(100vh - 120px); /* account for header */
+    max-width: 1600px; /* allow wider on large screens */
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+}
+
+.map-container {
+    flex: 7; /* 70% */
+    position: relative;
+    min-height: 0;
+}
+
+.info-panel {
+    flex: 3; /* 30% */
+    padding: 24px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow-y: auto;
+    border-left: 1px solid #e1e8f0;
+}
+
+/* Leaflet must fill its container */
+.leaflet-container {
+    height: 100% !important;
+    width: 100% !important;
+}
+
+/* Map controls & route info */
+.map-controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 200px;
+}
+
+.control-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #475569;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.checkbox input {
+    margin-right: 8px;
+}
+
+.checkbox label {
+    font-size: 13px;
+}
+
+.route-info {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    max-width: 300px;
+}
+
+.route-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #1e293b;
+}
+
+.route-desc {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* Panel sections */
+.score-section {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    text-align: center;
+    padding: 24px;
+    border-radius: 8px;
+}
+
+.score-value {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.score-text {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.credits-section {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    text-align: center;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.credits-value {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.credits-text {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.panel-section {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #1e293b;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.color-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    margin-right: 12px;
+}
+
+.good { background-color: #10b981; }
+.medium { background-color: #f59e0b; }
+.bad { background-color: #ef4444; }
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.leaderboard-item:last-child {
+    border-bottom: none;
+}
+
+.rank { font-weight: 600; width: 24px; }
+.name { flex: 1; }
+.score { font-weight: 600; color: #3b82f6; }
+
+.explanation {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #64748b;
+    text-align: center;
+}
+
+.footer {
+    margin-top: auto;
+    text-align: center;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        height: calc(100vh - 100px);
+        border-radius: 0;
+    }
+
+    .map-container {
+        flex: 2;
+    }
+
+    .info-panel {
+        flex: 1;
+        border-left: none;
+        border-top: 1px solid #e2e8f0;
+    }
+
+    .header {
+        padding: 0.8rem 1rem;
+    }
+}
